@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#172554">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="MyAssets">
+  <meta name="description" content="Quản lý tài sản cá nhân bằng VND và JPY, hoạt động ngoại tuyến.">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="styles.css">
+  <title>MyAssets</title>
+</head>
+<body>
+  <header class="topbar">
+    <div><div class="eyebrow">QUẢN LÝ TÀI SẢN CÁ NHÂN</div><h1>MyAssets</h1></div>
+    <button id="addTop" class="icon-button" aria-label="Thêm tài sản">＋</button>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="eyebrow light">TỔNG TÀI SẢN QUY ĐỔI</div>
+      <div id="totalVnd" class="total">0 ₫</div>
+      <div id="rateSummary" class="rate-summary">1 JPY = 170 VND</div>
+      <div class="hero-bottom">
+        <div><span class="hero-label">Tài sản JPY</span><strong id="totalJpy">0 ¥</strong></div>
+        <div><span class="hero-label">Số khoản</span><strong id="assetCount">0</strong></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-heading"><h2>Danh mục tài sản</h2><button id="addInline" class="text-button">＋ Thêm</button></div>
+      <div id="categorySummary" class="category-list"></div>
+    </section>
+
+    <section class="section">
+      <div class="section-heading"><h2>Tài sản của tôi</h2><span id="listCount" class="muted small"></span></div>
+      <div id="assetList" class="asset-list"></div>
+    </section>
+
+    <section class="section">
+      <div class="section-heading"><h2>Cập nhật tỷ giá</h2><span class="pill">JPY / VND</span></div>
+      <div class="rate-card">
+        <div class="rate-current"><span class="muted small">Tỷ giá đang sử dụng</span><strong id="currentRate">170 VND</strong><span class="muted tiny" id="rateDate">Chưa cập nhật</span></div>
+        <form id="rateForm" class="rate-form">
+          <label for="newRate">Tỷ giá mới (VND cho 1 JPY)</label>
+          <div class="input-row"><input id="newRate" type="number" inputmode="decimal" min="0.000001" step="any" placeholder="Ví dụ: 172.5" required><button class="primary compact" type="submit">Cập nhật</button></div>
+        </form>
+        <p class="hint">Khi đổi tỷ giá, số dư JPY của từng khoản được giữ nguyên. MyAssets tự tính lại tổng tài sản VND và lưu mốc lịch sử quy đổi.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-heading"><h2>Lịch sử tỷ giá</h2><span class="muted tiny">Các lần cập nhật</span></div>
+      <div id="rateHistory" class="history-list"></div>
+    </section>
+
+    <section class="section privacy-note">
+      <span>🔒</span><div><strong>Dữ liệu lưu trên thiết bị</strong><p>MyAssets lưu dữ liệu trong trình duyệt của iPhone, không gửi lên máy chủ. Không xóa dữ liệu website nếu chưa sao lưu.</p></div>
+    </section>
+  </main>
+
+  <nav class="bottom-nav"><a class="active" href="#top">⌂ <span>Tổng quan</span></a><a href="#assetList">▤ <span>Tài sản</span></a><a href="#rateForm">⇄ <span>Tỷ giá</span></a></nav>
+
+  <dialog id="assetDialog">
+    <form id="assetForm" method="dialog">
+      <div class="dialog-head"><div><div class="eyebrow">MYASSETS</div><h2 id="dialogTitle">Thêm tài sản</h2></div><button type="button" class="close-button" id="closeDialog">×</button></div>
+      <input type="hidden" id="assetId">
+      <label for="assetName">Tên tài sản</label><input id="assetName" maxlength="80" placeholder="Ví dụ: Tiết kiệm ngân hàng" required>
+      <label for="institution">Ngân hàng / đơn vị quản lý</label><input id="institution" maxlength="80" placeholder="Ví dụ: Vietcombank, MUFG">
+      <label for="category">Danh mục</label><select id="category"><option value="bank">Ngân hàng</option><option value="investment">Đầu tư</option><option value="retirement">Hưu trí</option></select>
+      <div class="two-col"><div><label for="currency">Loại tiền</label><select id="currency"><option value="VND">VND</option><option value="JPY">JPY</option></select></div><div><label for="amount">Số dư / giá trị</label><input id="amount" type="number" min="0" step="any" inputmode="decimal" placeholder="0" required></div></div>
+      <label for="note">Ghi chú</label><textarea id="note" rows="2" maxlength="300" placeholder="Không bắt buộc"></textarea>
+      <div class="dialog-actions"><button type="button" class="secondary" id="cancelDialog">Hủy</button><button type="submit" class="primary">Lưu tài sản</button></div>
+      <button type="button" id="deleteAsset" class="delete-button hidden">Xóa tài sản này</button>
+    </form>
+  </dialog>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
