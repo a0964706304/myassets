@@ -71,7 +71,40 @@
       <label for="assetName">Tên tài sản</label><input id="assetName" maxlength="80" placeholder="Ví dụ: Tiết kiệm ngân hàng" required>
       <label for="institution">Ngân hàng / đơn vị quản lý</label><input id="institution" maxlength="80" placeholder="Ví dụ: Vietcombank, MUFG">
       <label for="category">Danh mục</label><select id="category"><option value="bank">Ngân hàng</option><option value="investment">Đầu tư</option><option value="retirement">Hưu trí</option></select>
-      <div class="two-col"><div><label for="currency">Loại tiền</label><select id="currency"><option value="VND">VND</option><option value="JPY">JPY</option></select></div><div><label for="amount">Số dư / giá trị</label><input id="amount" type="number" min="0" step="any" inputmode="decimal" placeholder="0" required></div></div>
+      <div class="two-col"><div><label for="currency">Loại tiền</label><select id="currency"><option value="VND">VND</option><option value="JPY">JPY</option></select></div><div><label for="amount">Số dư / giá trị</label><input id="amount" type="number" min="0" step="any" inputmode="decimal" placeholder="0" required></div></div>  
+     <div id="savingsSection">
+  <label style="margin-top:16px">
+    <input type="checkbox" id="isSavings" style="width:auto">
+    Đây là khoản tiết kiệm có kỳ hạn
+  </label>
+
+  <div id="savingsFields" class="hidden">
+    <label for="interestRate">Lãi suất (%/năm)</label>
+    <input id="interestRate" type="number" min="0" max="100" step="0.01" placeholder="Ví dụ: 6.5">
+
+    <label for="depositDate">Ngày gửi</label>
+    <input id="depositDate" type="date">
+
+    <label for="termMonths">Kỳ hạn</label>
+    <select id="termMonths">
+      <option value="1">1 tháng</option>
+      <option value="3">3 tháng</option>
+      <option value="6">6 tháng</option>
+      <option value="9">9 tháng</option>
+      <option value="12">12 tháng</option>
+      <option value="18">18 tháng</option>
+      <option value="24">24 tháng</option>
+      <option value="36">36 tháng</option>
+    </select>
+
+    <div class="rate-card" style="margin-top:14px">
+      <p>Ngày đáo hạn: <strong id="maturityDate">—</strong></p>
+      <p>Tiền lãi dự tính: <strong id="estimatedInterest">—</strong></p>
+      <p>Tổng tiền đáo hạn: <strong id="maturityTotal">—</strong></p>
+    </div>
+  </div>
+</div>
+
       <label for="note">Ghi chú</label><textarea id="note" rows="2" maxlength="300" placeholder="Không bắt buộc"></textarea>
       <div class="dialog-actions"><button type="button" class="secondary" id="cancelDialog">Hủy</button><button type="submit" class="primary">Lưu tài sản</button></div>
       <button type="button" id="deleteAsset" class="delete-button hidden">Xóa tài sản này</button>
